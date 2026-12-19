@@ -1,0 +1,936 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CryptoVision | Dashboard</title>
+    <meta name="description" content="Dashboard profesional de criptomonedas">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">C</div>
+
+            <div>
+                <h2>CryptoVision</h2>
+                <span>CRYPTO ANALYTICS</span>
+            </div>
+        </div>
+
+        <p class="menu-title">GENERAL</p>
+
+        <nav class="navigation">
+
+            <a href="#" class="nav-link active" data-view="dashboard">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#" class="nav-link" data-view="mercado">
+                <span>◈</span> Mercado
+            </a>
+
+            <a href="#" class="nav-link" data-view="detalles">
+                <span>▤</span> Detalles
+            </a>
+
+            <a href="#" class="nav-link" data-view="favoritos">
+                <span>☆</span> Favoritos
+            </a>
+
+        </nav>
+
+        <p class="menu-title">MI CUENTA</p>
+
+        <nav class="navigation">
+
+            <a href="#" class="nav-link" data-view="portafolio">
+                <span>◫</span> Mi portafolio
+            </a>
+
+            <a href="#" class="nav-link" data-view="transacciones">
+                <span>⇄</span> Transacciones
+            </a>
+
+            <a href="#" class="nav-link" data-view="calculadora">
+                <span>▣</span> Calculadora
+            </a>
+
+        </nav>
+
+        <p class="menu-title">OTROS</p>
+
+        <nav class="navigation">
+
+            <a href="#" class="nav-link" data-view="contacto">
+                <span>✉</span> Contacto
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="user-avatar">CV</div>
+
+            <div class="user-info">
+                <strong>Usuario</strong>
+                <span>Cuenta personal</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+
+        <!-- ================================= -->
+        <!-- MODULO DASHBOARD -->
+        <!-- ================================= -->
+
+        <section id="view-dashboard" class="view-section">
+
+            <header class="topbar">
+
+                <div>
+                    <p class="breadcrumb">GENERAL / DASHBOARD</p>
+                    <h1>Dashboard</h1>
+                </div>
+
+                <div class="topbar-right">
+
+                    <span class="market-status">
+                        <span class="status-dot"></span>
+                        Mercado en vivo
+                    </span>
+
+                    <div class="profile-avatar">CV</div>
+
+                </div>
+
+            </header>
+
+            <section class="welcome">
+
+                <div>
+                    <h2>Resumen del mercado</h2>
+
+                    <p>
+                        Consulta el comportamiento actual
+                        del mercado de criptomonedas.
+                    </p>
+                </div>
+
+                <span class="date-label" id="currentDate"></span>
+
+            </section>
+
+            <!-- TARJETAS DE ESTADISTICAS -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <p>Capitalización global</p>
+                    <h2 id="marketCap">$--</h2>
+                    <span class="stat-note" id="marketCapUSD">USD $--</span>
+                </article>
+
+                <article class="stat-card">
+                    <p>Volumen de 24 horas</p>
+                    <h2 id="marketVolume">$--</h2>
+                    <span class="stat-note" id="marketVolumeUSD">USD $--</span>
+                </article>
+
+                <article class="stat-card">
+                    <p>Dominancia Bitcoin</p>
+                    <h2 id="btcDominance">--%</h2>
+                    <span class="stat-note">Participación de BTC</span>
+                </article>
+
+                <article class="stat-card">
+                    <p>Criptomonedas</p>
+                    <h2 id="coinCount">--</h2>
+                    <span class="stat-note">Activos registrados</span>
+                </article>
+
+            </section>
+
+            <!-- TABLA DE CRIPTOMONEDAS -->
+            <section class="market-table-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <h2>Mercado de criptomonedas</h2>
+                        <p>Precios y comportamiento del mercado</p>
+                    </div>
+
+                    <span class="live-indicator">
+                        ● En vivo
+                    </span>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table class="crypto-table">
+
+                        <thead>
+                            <tr>
+                                <th>Criptomoneda</th>
+                                <th>Precio MXN</th>
+                                <th>Precio USD</th>
+                                <th>Cambio 24h</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="cryptoTableBody">
+
+                            <tr>
+                                <td colspan="4">
+                                    Cargando criptomonedas...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- GRAFICAS E INFORMACION -->
+            <section class="content-grid">
+
+                <article class="panel chart-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Comportamiento del mercado</h3>
+                            <p>Historial del precio de Bitcoin</p>
+                        </div>
+
+                        <div class="chart-controls">
+                            <button class="chart-filter active" data-days="1">24H</button>
+                            <button class="chart-filter" data-days="7">7D</button>
+                            <button class="chart-filter" data-days="30">30D</button>
+                        </div>
+
+                    </div>
+
+                    <!-- SELECTOR DE CRIPTOMONEDAS -->
+                    <div class="crypto-selectors">
+
+                        <button class="crypto-selector active" data-crypto="bitcoin">
+                            <span class="crypto-coin bitcoin-coin">₿</span>
+                            <span>Bitcoin</span>
+                            <small>BTC</small>
+                        </button>
+
+                        <button class="crypto-selector" data-crypto="ethereum">
+                            <span class="crypto-coin ethereum-coin">◆</span>
+                            <span>Ethereum</span>
+                            <small>ETH</small>
+                        </button>
+
+                        <button class="crypto-selector" data-crypto="solana">
+                            <span class="crypto-coin solana-coin">≋</span>
+                            <span>Solana</span>
+                            <small>SOL</small>
+                        </button>
+
+                    </div>
+
+                    <div class="chart-summary">
+                        <span>Bitcoin (BTC)</span>
+                        <strong id="chartPrice">Cargando...</strong>
+                    </div>
+
+                    <div class="chart-placeholder">
+                        <canvas id="marketChart"></canvas>
+                    </div>
+
+                </article>
+
+                <article class="panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Información</h3>
+                            <p>Estado de la plataforma</p>
+                        </div>
+                    </div>
+
+                    <div class="information-item">
+                        <span>Conexión API</span>
+                        <strong class="pending">Pendiente</strong>
+                    </div>
+
+                    <div class="information-item">
+                        <span>Datos del mercado</span>
+                        <strong class="pending">Pendientes</strong>
+                    </div>
+
+                    <div class="information-item">
+                        <span>Almacenamiento</span>
+                        <strong class="connected">Local</strong>
+                    </div>
+
+                </article>
+
+            </section>
+
+            <footer class="footer">
+                <p>© 2026 CryptoVision. Todos los derechos reservados.</p>
+                <span>Versión 1.0</span>
+            </footer>
+
+        </section>
+
+        <!-- ================================= -->
+        <!-- MODULO MERCADO -->
+        <!-- ================================= -->
+
+        <section id="view-mercado" class="view-section" hidden>
+
+            <div class="welcome">
+                <div>
+                    <h2>Mercado de criptomonedas</h2>
+                    <p>Consulta los precios y movimientos del mercado.</p>
+                </div>
+            </div>
+
+            <div class="market-table-section">
+
+                <h2>Criptomonedas disponibles</h2>
+
+                <div class="table-container">
+
+                    <table class="crypto-table">
+
+                        <thead>
+                            <tr>
+                                <th>Criptomoneda</th>
+                                <th>Precio MXN</th>
+                                <th>Precio USD</th>
+                                <th>Cambio 24h</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="marketViewTable">
+                            <tr>
+                                <td colspan="4">Cargando datos...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================================= -->
+        <!-- MODULO DETALLES -->
+        <!-- ================================= -->
+
+        
+<!-- ================================= -->
+<!-- MODULO DETALLES -->
+<!-- ================================= -->
+
+<section id="view-detalles" class="view-section" hidden>
+
+    <div class="welcome">
+        <div>
+            <h2>Detalles de criptomonedas</h2>
+            <p>Explora información y estadísticas de cada activo digital.</p>
+        </div>
+    </div>
+
+    <!-- SELECTOR DE MONEDAS -->
+    <div class="crypto-detail-selector">
+
+        <button class="detail-coin active" data-detail-coin="bitcoin">
+            ₿ Bitcoin
+        </button>
+
+        <button class="detail-coin" data-detail-coin="ethereum">
+            ◆ Ethereum
+        </button>
+
+        <button class="detail-coin" data-detail-coin="solana">
+            ≋ Solana
+        </button>
+
+    </div>
+
+    <!-- INFORMACION PRINCIPAL -->
+    <div class="detail-main panel">
+
+        <div class="detail-identity">
+            <img id="detailImage" src="" alt="Criptomoneda">
+
+            <div>
+                <h2 id="detailName">Bitcoin</h2>
+                <span id="detailSymbol">BTC</span>
+            </div>
+        </div>
+
+        <div class="detail-price">
+            <p>Precio actual</p>
+            <h1 id="detailPrice">Cargando...</h1>
+            <span id="detailChange">--%</span>
+        </div>
+
+    </div>
+
+    <!-- ESTADISTICAS -->
+    <div class="detail-stats-grid">
+
+        <article class="stat-card">
+            <p>Capitalización de mercado</p>
+            <h2 id="detailMarketCap">Cargando...</h2>
+        </article>
+
+        <article class="stat-card">
+            <p>Volumen de negociación</p>
+            <h2 id="detailVolume">Cargando...</h2>
+        </article>
+
+        <article class="stat-card">
+            <p>Máximo 24 horas</p>
+            <h2 id="detailHigh">Cargando...</h2>
+        </article>
+
+        <article class="stat-card">
+            <p>Mínimo 24 horas</p>
+            <h2 id="detailLow">Cargando...</h2>
+        </article>
+
+    </div>
+
+    <div class="panel detail-ranking">
+        <span>Posición en el mercado</span>
+        <strong id="detailRanking">Cargando...</strong>
+    </div>
+
+</section>
+
+        
+<!-- MODULO FAVORITOS -->
+<section id="view-favoritos" class="view-section" hidden>
+
+    <div class="welcome">
+        <div>
+            <h2>Mis criptomonedas favoritas</h2>
+            <p>Guarda y sigue los activos digitales que más te interesan.</p>
+        </div>
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-header">
+            <div>
+                <h3>Agregar criptomonedas</h3>
+                <p>Selecciona las monedas que deseas seguir.</p>
+            </div>
+        </div>
+
+        <div class="favorites-add">
+
+            <button class="favorite-add-btn" data-favorite="bitcoin">
+                + Bitcoin
+            </button>
+
+            <button class="favorite-add-btn" data-favorite="ethereum">
+                + Ethereum
+            </button>
+
+            <button class="favorite-add-btn" data-favorite="solana">
+                + Solana
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="panel favorites-panel">
+
+        <div class="panel-header">
+            <div>
+                <h3>Mis favoritos</h3>
+                <p id="favoritesCount">0 criptomonedas guardadas</p>
+            </div>
+        </div>
+
+        <div id="favoritesList">
+            <p class="favorites-empty">
+                Todavía no tienes criptomonedas favoritas.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+       
+<!-- MODULO MI PORTAFOLIO -->
+<section id="view-portafolio" class="view-section" hidden>
+
+    <div class="welcome">
+        <div>
+            <h2>Mi portafolio</h2>
+            <p>Administra tus inversiones y consulta tu rendimiento.</p>
+        </div>
+    </div>
+
+    
+<!-- ANALISIS AVANZADO DEL PORTAFOLIO -->
+<div class="portfolio-analytics">
+
+    <div class="panel analytics-panel">
+
+        <div class="panel-header">
+            <div>
+                <h3>Análisis de inversiones</h3>
+                <p>Distribución actual de tus activos digitales.</p>
+            </div>
+        </div>
+
+        <div class="analytics-chart-container">
+            <canvas id="portfolioDistributionChart"></canvas>
+        </div>
+
+    </div>
+
+</div>
+
+    <!-- FORMULARIO DE INVERSION -->
+    <div class="panel portfolio-form-panel">
+
+        <div class="panel-header">
+            <div>
+                <h3>Registrar inversión</h3>
+                <p>Agrega una compra a tu portafolio.</p>
+            </div>
+        </div>
+
+        <form id="portfolioForm">
+
+            <div class="portfolio-form-grid">
+
+                <div>
+                    <label for="portfolioCoin">Criptomoneda</label>
+                    <select id="portfolioCoin" required>
+                        <option value="bitcoin">Bitcoin</option>
+                        <option value="ethereum">Ethereum</option>
+                        <option value="solana">Solana</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="portfolioQuantity">Cantidad adquirida</label>
+                    <input
+                        type="number"
+                        id="portfolioQuantity"
+                        min="0.00000001"
+                        step="any"
+                        placeholder="Ej. 0.5"
+                        required>
+                </div>
+
+                <div>
+                    <label for="portfolioBuyPrice">Precio de compra (MXN)</label>
+                    <input
+                        type="number"
+                        id="portfolioBuyPrice"
+                        min="0.01"
+                        step="any"
+                        placeholder="Ej. 900000"
+                        required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="portfolio-submit">
+                + Registrar inversión
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- ACTIVOS REGISTRADOS -->
+    <div class="panel portfolio-assets">
+
+        <div class="panel-header">
+            <div>
+                <h3>Mis inversiones</h3>
+                <p id="portfolioCount">0 activos registrados</p>
+            </div>
+        </div>
+
+        <div class="table-container">
+
+            <table class="crypto-table">
+
+                <thead>
+                    <tr>
+                        <th>Criptomoneda</th>
+                        <th>Cantidad</th>
+                        <th>Precio compra</th>
+                        <th>Valor actual</th>
+                        <th>Ganancia / Pérdida</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+
+                <tbody id="portfolioTable">
+                    <tr>
+                        <td colspan="6">Todavía no tienes inversiones.</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+        
+<!-- MODULO TRANSACCIONES -->
+<section id="view-transacciones" class="view-section" hidden>
+
+    <div class="welcome">
+        <div>
+            <h2>Historial de transacciones</h2>
+            <p>Administra y consulta tus operaciones con criptomonedas.</p>
+        </div>
+    </div>
+
+    <!-- RESUMEN -->
+    <div class="portfolio-stats">
+
+        <article class="stat-card">
+            <p>Total de compras</p>
+            <h2 id="totalCompras">$0.00</h2>
+        </article>
+
+        <article class="stat-card">
+            <p>Total de ventas</p>
+            <h2 id="totalVentas">$0.00</h2>
+        </article>
+
+        <article class="stat-card">
+            <p>Operaciones registradas</p>
+            <h2 id="totalOperaciones">0</h2>
+        </article>
+
+    </div>
+
+    <!-- FORMULARIO -->
+    <div class="panel">
+
+        <div class="panel-header">
+            <div>
+                <h3>Registrar transacción</h3>
+                <p>Registra una compra o venta de criptomonedas.</p>
+            </div>
+        </div>
+
+        <form id="transactionForm">
+
+            <div class="portfolio-form-grid">
+
+                <div>
+                    <label for="transactionType">Tipo de operación</label>
+                    <select id="transactionType" required>
+                        <option value="compra">Compra</option>
+                        <option value="venta">Venta</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="transactionCoin">Criptomoneda</label>
+                    <select id="transactionCoin" required>
+                        <option value="bitcoin">Bitcoin</option>
+                        <option value="ethereum">Ethereum</option>
+                        <option value="solana">Solana</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="transactionQuantity">Cantidad</label>
+                    <input
+                        type="number"
+                        id="transactionQuantity"
+                        min="0.00000001"
+                        step="any"
+                        placeholder="Ej. 0.5"
+                        required>
+                </div>
+
+                <div>
+                    <label for="transactionPrice">Precio unitario (MXN)</label>
+                    <input
+                        type="number"
+                        id="transactionPrice"
+                        min="0.01"
+                        step="any"
+                        placeholder="Ej. 900000"
+                        required>
+                </div>
+
+                <div>
+                    <label for="transactionDate">Fecha de operación</label>
+                    <input
+                        type="date"
+                        id="transactionDate"
+                        required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="portfolio-submit">
+                + Registrar transacción
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- HISTORIAL -->
+    <div class="panel portfolio-assets">
+
+        <div class="panel-header">
+            <div>
+                <h3>Mis movimientos</h3>
+                <p>Historial de compras y ventas.</p>
+            </div>
+        </div>
+
+        <div class="table-container">
+
+            <table class="crypto-table">
+
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Tipo</th>
+                        <th>Criptomoneda</th>
+                        <th>Cantidad</th>
+                        <th>Precio unitario</th>
+                        <th>Total</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+
+                <tbody id="transactionsTable">
+                    <tr>
+                        <td colspan="7">
+                            Todavía no tienes transacciones.
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+        
+<!-- MODULO CALCULADORA -->
+<section id="view-calculadora" class="view-section" hidden>
+
+    <div class="welcome">
+        <div>
+            <h2>Calculadora de criptomonedas</h2>
+            <p>Convierte pesos mexicanos y calcula el valor de tus criptomonedas.</p>
+        </div>
+    </div>
+
+    <!-- PRECIO ACTUAL -->
+    <div class="portfolio-stats">
+
+        <article class="stat-card">
+            <p>Bitcoin (BTC)</p>
+            <h2 id="calcBitcoin">$--</h2>
+        </article>
+
+        <article class="stat-card">
+            <p>Ethereum (ETH)</p>
+            <h2 id="calcEthereum">$--</h2>
+        </article>
+
+        <article class="stat-card">
+            <p>Solana (SOL)</p>
+            <h2 id="calcSolana">$--</h2>
+        </article>
+
+    </div>
+
+    <!-- CONVERSOR -->
+    <div class="panel calculator-panel">
+
+        <div class="panel-header">
+            <div>
+                <h3>Conversor de criptomonedas</h3>
+                <p>Selecciona una moneda e ingresa la cantidad.</p>
+            </div>
+        </div>
+
+        <div class="calculator-form">
+
+            <div>
+                <label for="calculatorCoin">Criptomoneda</label>
+
+                <select id="calculatorCoin">
+                    <option value="bitcoin">Bitcoin (BTC)</option>
+                    <option value="ethereum">Ethereum (ETH)</option>
+                    <option value="solana">Solana (SOL)</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="calculatorDirection">Tipo de conversión</label>
+
+                <select id="calculatorDirection">
+                    <option value="mxn-to-crypto">Pesos MXN a criptomoneda</option>
+                    <option value="crypto-to-mxn">Criptomoneda a pesos MXN</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="calculatorAmount">Cantidad</label>
+
+                <input
+                    type="number"
+                    id="calculatorAmount"
+                    min="0"
+                    step="any"
+                    placeholder="Ingresa una cantidad">
+            </div>
+
+        </div>
+
+        <div class="calculator-result">
+
+            <span>Resultado de la conversión</span>
+
+            <h2 id="calculatorResult">0.00</h2>
+
+            <p id="calculatorDescription">
+                Ingresa una cantidad para comenzar.
+            </p>
+
+        </div>
+
+        <p class="calculator-update" id="calculatorUpdate">
+            Consultando precios...
+        </p>
+
+    </div>
+
+</section>
+
+        <!-- ================================= -->
+        <!-- MODULO CONTACTO -->
+        <!-- ================================= -->
+
+        <section id="view-contacto" class="view-section" hidden>
+
+            <div class="welcome">
+                <div>
+                    <h2>Contacto</h2>
+                    <p>Información del proyecto CryptoVision.</p>
+                </div>
+            </div>
+
+           
+<div class="contact-grid">
+
+    <div class="panel contact-main">
+        <div class="contact-logo">C</div>
+
+        <h3>CryptoVision</h3>
+
+        <p class="contact-subtitle">
+            Plataforma de análisis y seguimiento de criptomonedas.
+        </p>
+
+        <p class="contact-description">
+            CryptoVision permite consultar precios, analizar el comportamiento
+            del mercado y administrar inversiones en activos digitales desde
+            una sola plataforma.
+        </p>
+
+        <span class="contact-version">PLATAFORMA DE ANÁLISIS CRIPTO</span>
+    </div>
+
+    <div class="panel contact-info">
+        <h3>Acerca del proyecto</h3>
+
+        <div class="contact-item">
+            <span class="contact-icon">◈</span>
+            <div>
+                <strong>Objetivo</strong>
+                <p>Facilitar el seguimiento y análisis de criptomonedas.</p>
+            </div>
+        </div>
+
+        <div class="contact-item">
+            <span class="contact-icon">▦</span>
+            <div>
+                <strong>Mercado</strong>
+                <p>Consulta información de Bitcoin, Ethereum y Solana.</p>
+            </div>
+        </div>
+
+        <div class="contact-item">
+            <span class="contact-icon">⌘</span>
+            <div>
+                <strong>Herramientas</strong>
+                <p>Dashboard, gráficas, favoritos, portafolio y calculadora.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel contact-tech">
+        <h3>Tecnologías utilizadas</h3>
+
+        <div class="tech-list">
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>JavaScript</span>
+            <span>Python</span>
+            <span>Flask</span>
+            <span>Chart.js</span>
+            <span>CoinGecko API</span>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
